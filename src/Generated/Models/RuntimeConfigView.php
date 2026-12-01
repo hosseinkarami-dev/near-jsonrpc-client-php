@@ -38,6 +38,12 @@ final readonly class RuntimeConfigView implements \Near\JsonRpc\Models\ModelJson
          */
         public \Near\JsonRpc\Generated\Models\ExternalCallsConfigView|null $externalCallsConfig = null,
         /**
+         * Maximum cold contract code bytes admitted for compilation per chunk.
+         *
+         * @var int|string|null
+         */
+        public int|string|null $maxColdContractBytesPerChunk = null,
+        /**
          * Minimum price at which the gas attached to a receipt is purchased. The price at which it is
          * burned might be lower, in which case the difference is refunded after execution.
          *
@@ -90,6 +96,12 @@ final readonly class RuntimeConfigView implements \Near\JsonRpc\Models\ModelJson
   'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\ExternalCallsConfigView',
   'nullable' => false,
 ), 'external_calls_config');
+        if ($this->maxColdContractBytesPerChunk !== null) \Near\JsonRpc\Models\TypeGuard::assert($this->maxColdContractBytesPerChunk, array (
+  'default' => 0,
+  'format' => 'uint64',
+  'minimum' => 0,
+  'type' => 'integer',
+), 'max_cold_contract_bytes_per_chunk');
         if ($this->minGasPurchasePrice !== null) \Near\JsonRpc\Models\TypeGuard::assert($this->minGasPurchasePrice, array (
   'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\NearToken',
   'nullable' => false,
@@ -128,6 +140,7 @@ final readonly class RuntimeConfigView implements \Near\JsonRpc\Models\ModelJson
   'account_creation_config' => true,
   'congestion_control_config' => true,
   'external_calls_config' => true,
+  'max_cold_contract_bytes_per_chunk' => true,
   'min_gas_purchase_price' => true,
   'storage_amount_per_byte' => true,
   'transaction_costs' => true,
@@ -151,6 +164,12 @@ final readonly class RuntimeConfigView implements \Near\JsonRpc\Models\ModelJson
   'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\ExternalCallsConfigView',
   'nullable' => false,
 ), 'external_calls_config') : null,
+            maxColdContractBytesPerChunk: array_key_exists('max_cold_contract_bytes_per_chunk', $data) ? \Near\JsonRpc\Models\ModelHydrator::hydrate($data['max_cold_contract_bytes_per_chunk'], array (
+  'default' => 0,
+  'format' => 'uint64',
+  'minimum' => 0,
+  'type' => 'integer',
+), 'max_cold_contract_bytes_per_chunk') : null,
             minGasPurchasePrice: array_key_exists('min_gas_purchase_price', $data) ? \Near\JsonRpc\Models\ModelHydrator::hydrate($data['min_gas_purchase_price'], array (
   'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\NearToken',
   'nullable' => false,
@@ -187,6 +206,7 @@ final readonly class RuntimeConfigView implements \Near\JsonRpc\Models\ModelJson
         if ($this->accountCreationConfig !== null) $data['account_creation_config'] = $this->accountCreationConfig;
         if ($this->congestionControlConfig !== null) $data['congestion_control_config'] = $this->congestionControlConfig;
         if ($this->externalCallsConfig !== null) $data['external_calls_config'] = $this->externalCallsConfig;
+        if ($this->maxColdContractBytesPerChunk !== null) $data['max_cold_contract_bytes_per_chunk'] = $this->maxColdContractBytesPerChunk;
         if ($this->minGasPurchasePrice !== null) $data['min_gas_purchase_price'] = $this->minGasPurchasePrice;
         if ($this->storageAmountPerByte !== null) $data['storage_amount_per_byte'] = $this->storageAmountPerByte;
         if ($this->transactionCosts !== null) $data['transaction_costs'] = $this->transactionCosts;
@@ -220,6 +240,13 @@ final readonly class RuntimeConfigView implements \Near\JsonRpc\Models\ModelJson
     array (
       'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\ExternalCallsConfigView',
       'nullable' => false,
+    ),
+    'max_cold_contract_bytes_per_chunk' => 
+    array (
+      'default' => 0,
+      'format' => 'uint64',
+      'minimum' => 0,
+      'type' => 'integer',
     ),
     'min_gas_purchase_price' => 
     array (
@@ -279,6 +306,13 @@ final readonly class RuntimeConfigView implements \Near\JsonRpc\Models\ModelJson
     array (
       'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\ExternalCallsConfigView',
       'nullable' => false,
+    ),
+    'max_cold_contract_bytes_per_chunk' => 
+    array (
+      'default' => 0,
+      'format' => 'uint64',
+      'minimum' => 0,
+      'type' => 'integer',
     ),
     'min_gas_purchase_price' => 
     array (
