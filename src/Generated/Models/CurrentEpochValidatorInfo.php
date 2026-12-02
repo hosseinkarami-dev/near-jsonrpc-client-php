@@ -58,13 +58,6 @@ final readonly class CurrentEpochValidatorInfo implements \Near\JsonRpc\Models\M
          */
         public int|string|null $numExpectedEndorsements = null,
         /**
-         * Number of chunks this validator was expected to validate and endorse in each shard.
-         * Each entry in the array corresponds to the shard in the `shards_endorsed` array.
-         *
-         * @var list<int|string>|null
-         */
-        public array|null $numExpectedEndorsementsPerShard = null,
-        /**
          * @var int|string|null
          */
         public int|string|null $numProducedChunks = null,
@@ -76,16 +69,6 @@ final readonly class CurrentEpochValidatorInfo implements \Near\JsonRpc\Models\M
          * @var int|string|null
          */
         public int|string|null $numProducedEndorsements = null,
-        /**
-         * @var list<int|string>|null
-         */
-        public array|null $numProducedEndorsementsPerShard = null,
-        /**
-         * Shards this validator is assigned to as chunk validator in the current epoch.
-         *
-         * @var list<\Near\JsonRpc\Generated\Models\ShardId>|null
-         */
-        public array|null $shardsEndorsed = null,
         /** @var array<string, mixed> */
         array $_extra = [],
     ) {
@@ -147,18 +130,6 @@ final readonly class CurrentEpochValidatorInfo implements \Near\JsonRpc\Models\M
   'minimum' => 0,
   'type' => 'integer',
 ), 'num_expected_endorsements');
-        if ($this->numExpectedEndorsementsPerShard !== null) \Near\JsonRpc\Models\TypeGuard::assert($this->numExpectedEndorsementsPerShard, array (
-  'default' => 
-  array (
-  ),
-  'items' => 
-  array (
-    'format' => 'uint64',
-    'minimum' => 0,
-    'type' => 'integer',
-  ),
-  'type' => 'array',
-), 'num_expected_endorsements_per_shard');
         if ($this->numProducedChunks !== null) \Near\JsonRpc\Models\TypeGuard::assert($this->numProducedChunks, array (
   'default' => 0,
   'format' => 'uint64',
@@ -183,29 +154,6 @@ final readonly class CurrentEpochValidatorInfo implements \Near\JsonRpc\Models\M
   'minimum' => 0,
   'type' => 'integer',
 ), 'num_produced_endorsements');
-        if ($this->numProducedEndorsementsPerShard !== null) \Near\JsonRpc\Models\TypeGuard::assert($this->numProducedEndorsementsPerShard, array (
-  'default' => 
-  array (
-  ),
-  'items' => 
-  array (
-    'format' => 'uint64',
-    'minimum' => 0,
-    'type' => 'integer',
-  ),
-  'type' => 'array',
-), 'num_produced_endorsements_per_shard');
-        if ($this->shardsEndorsed !== null) \Near\JsonRpc\Models\TypeGuard::assert($this->shardsEndorsed, array (
-  'default' => 
-  array (
-  ),
-  'items' => 
-  array (
-    'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\ShardId',
-    'nullable' => false,
-  ),
-  'type' => 'array',
-), 'shards_endorsed');
     }
 
     public static function fromValue(mixed $value): self
@@ -233,15 +181,12 @@ final readonly class CurrentEpochValidatorInfo implements \Near\JsonRpc\Models\M
   'num_expected_chunks' => true,
   'num_expected_chunks_per_shard' => true,
   'num_expected_endorsements' => true,
-  'num_expected_endorsements_per_shard' => true,
   'num_produced_blocks' => true,
   'num_produced_chunks' => true,
   'num_produced_chunks_per_shard' => true,
   'num_produced_endorsements' => true,
-  'num_produced_endorsements_per_shard' => true,
   'public_key' => true,
   'shards' => true,
-  'shards_endorsed' => true,
   'stake' => true,
 ));
         return new self(
@@ -302,18 +247,6 @@ final readonly class CurrentEpochValidatorInfo implements \Near\JsonRpc\Models\M
   'minimum' => 0,
   'type' => 'integer',
 ), 'num_expected_endorsements') : null,
-            numExpectedEndorsementsPerShard: array_key_exists('num_expected_endorsements_per_shard', $data) ? \Near\JsonRpc\Models\ModelHydrator::hydrate($data['num_expected_endorsements_per_shard'], array (
-  'default' => 
-  array (
-  ),
-  'items' => 
-  array (
-    'format' => 'uint64',
-    'minimum' => 0,
-    'type' => 'integer',
-  ),
-  'type' => 'array',
-), 'num_expected_endorsements_per_shard') : null,
             numProducedChunks: array_key_exists('num_produced_chunks', $data) ? \Near\JsonRpc\Models\ModelHydrator::hydrate($data['num_produced_chunks'], array (
   'default' => 0,
   'format' => 'uint64',
@@ -338,29 +271,6 @@ final readonly class CurrentEpochValidatorInfo implements \Near\JsonRpc\Models\M
   'minimum' => 0,
   'type' => 'integer',
 ), 'num_produced_endorsements') : null,
-            numProducedEndorsementsPerShard: array_key_exists('num_produced_endorsements_per_shard', $data) ? \Near\JsonRpc\Models\ModelHydrator::hydrate($data['num_produced_endorsements_per_shard'], array (
-  'default' => 
-  array (
-  ),
-  'items' => 
-  array (
-    'format' => 'uint64',
-    'minimum' => 0,
-    'type' => 'integer',
-  ),
-  'type' => 'array',
-), 'num_produced_endorsements_per_shard') : null,
-            shardsEndorsed: array_key_exists('shards_endorsed', $data) ? \Near\JsonRpc\Models\ModelHydrator::hydrate($data['shards_endorsed'], array (
-  'default' => 
-  array (
-  ),
-  'items' => 
-  array (
-    'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\ShardId',
-    'nullable' => false,
-  ),
-  'type' => 'array',
-), 'shards_endorsed') : null,
             _extra: $extra
         );
     }
@@ -383,12 +293,9 @@ final readonly class CurrentEpochValidatorInfo implements \Near\JsonRpc\Models\M
         if ($this->numExpectedChunks !== null) $data['num_expected_chunks'] = $this->numExpectedChunks;
         if ($this->numExpectedChunksPerShard !== null) $data['num_expected_chunks_per_shard'] = $this->numExpectedChunksPerShard;
         if ($this->numExpectedEndorsements !== null) $data['num_expected_endorsements'] = $this->numExpectedEndorsements;
-        if ($this->numExpectedEndorsementsPerShard !== null) $data['num_expected_endorsements_per_shard'] = $this->numExpectedEndorsementsPerShard;
         if ($this->numProducedChunks !== null) $data['num_produced_chunks'] = $this->numProducedChunks;
         if ($this->numProducedChunksPerShard !== null) $data['num_produced_chunks_per_shard'] = $this->numProducedChunksPerShard;
         if ($this->numProducedEndorsements !== null) $data['num_produced_endorsements'] = $this->numProducedEndorsements;
-        if ($this->numProducedEndorsementsPerShard !== null) $data['num_produced_endorsements_per_shard'] = $this->numProducedEndorsementsPerShard;
-        if ($this->shardsEndorsed !== null) $data['shards_endorsed'] = $this->shardsEndorsed;
         return (object) $data;
     }
 
@@ -440,19 +347,6 @@ final readonly class CurrentEpochValidatorInfo implements \Near\JsonRpc\Models\M
       'minimum' => 0,
       'type' => 'integer',
     ),
-    'num_expected_endorsements_per_shard' => 
-    array (
-      'default' => 
-      array (
-      ),
-      'items' => 
-      array (
-        'format' => 'uint64',
-        'minimum' => 0,
-        'type' => 'integer',
-      ),
-      'type' => 'array',
-    ),
     'num_produced_blocks' => 
     array (
       'format' => 'uint64',
@@ -486,19 +380,6 @@ final readonly class CurrentEpochValidatorInfo implements \Near\JsonRpc\Models\M
       'minimum' => 0,
       'type' => 'integer',
     ),
-    'num_produced_endorsements_per_shard' => 
-    array (
-      'default' => 
-      array (
-      ),
-      'items' => 
-      array (
-        'format' => 'uint64',
-        'minimum' => 0,
-        'type' => 'integer',
-      ),
-      'type' => 'array',
-    ),
     'public_key' => 
     array (
       'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\PublicKey',
@@ -506,18 +387,6 @@ final readonly class CurrentEpochValidatorInfo implements \Near\JsonRpc\Models\M
     ),
     'shards' => 
     array (
-      'items' => 
-      array (
-        'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\ShardId',
-        'nullable' => false,
-      ),
-      'type' => 'array',
-    ),
-    'shards_endorsed' => 
-    array (
-      'default' => 
-      array (
-      ),
       'items' => 
       array (
         'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\ShardId',
@@ -593,19 +462,6 @@ final readonly class CurrentEpochValidatorInfo implements \Near\JsonRpc\Models\M
       'minimum' => 0,
       'type' => 'integer',
     ),
-    'num_expected_endorsements_per_shard' => 
-    array (
-      'default' => 
-      array (
-      ),
-      'items' => 
-      array (
-        'format' => 'uint64',
-        'minimum' => 0,
-        'type' => 'integer',
-      ),
-      'type' => 'array',
-    ),
     'num_produced_blocks' => 
     array (
       'format' => 'uint64',
@@ -639,19 +495,6 @@ final readonly class CurrentEpochValidatorInfo implements \Near\JsonRpc\Models\M
       'minimum' => 0,
       'type' => 'integer',
     ),
-    'num_produced_endorsements_per_shard' => 
-    array (
-      'default' => 
-      array (
-      ),
-      'items' => 
-      array (
-        'format' => 'uint64',
-        'minimum' => 0,
-        'type' => 'integer',
-      ),
-      'type' => 'array',
-    ),
     'public_key' => 
     array (
       'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\PublicKey',
@@ -659,18 +502,6 @@ final readonly class CurrentEpochValidatorInfo implements \Near\JsonRpc\Models\M
     ),
     'shards' => 
     array (
-      'items' => 
-      array (
-        'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\ShardId',
-        'nullable' => false,
-      ),
-      'type' => 'array',
-    ),
-    'shards_endorsed' => 
-    array (
-      'default' => 
-      array (
-      ),
       'items' => 
       array (
         'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\ShardId',

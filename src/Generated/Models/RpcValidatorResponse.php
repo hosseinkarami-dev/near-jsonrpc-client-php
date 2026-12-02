@@ -61,6 +61,13 @@ final readonly class RpcValidatorResponse implements \Near\JsonRpc\Models\ModelJ
          */
         public array $prevEpochKickout,
         /**
+         * Chunk endorsements of each shard so far in the current epoch, summed over the shard's
+         * chunk validators, in shard id order. Empty for a finished epoch.
+         *
+         * @var list<\Near\JsonRpc\Generated\Models\ShardChunkEndorsementsView>|null
+         */
+        public array|null $chunkEndorsementsPerShard = null,
+        /**
          * Per-validator rewards paid out at the start of the previous epoch.
          * For epoch E, this contains the rewards earned in epoch E-2 that were
          * added to validator and treasury balances at the first block of epoch
@@ -131,6 +138,17 @@ final readonly class RpcValidatorResponse implements \Near\JsonRpc\Models\ModelJ
   ),
   'type' => 'array',
 ), 'prev_epoch_kickout');
+        if ($this->chunkEndorsementsPerShard !== null) \Near\JsonRpc\Models\TypeGuard::assert($this->chunkEndorsementsPerShard, array (
+  'default' => 
+  array (
+  ),
+  'items' => 
+  array (
+    'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\ShardChunkEndorsementsView',
+    'nullable' => false,
+  ),
+  'type' => 'array',
+), 'chunk_endorsements_per_shard');
         if ($this->validatorRewardPaidPrevEpoch !== null) \Near\JsonRpc\Models\TypeGuard::assert($this->validatorRewardPaidPrevEpoch, array (
   'additionalProperties' => 
   array (
@@ -164,6 +182,7 @@ final readonly class RpcValidatorResponse implements \Near\JsonRpc\Models\ModelJ
         if (!array_key_exists('epoch_start_height', $data)) throw new \InvalidArgumentException('Missing required field: epoch_start_height');
         if (!array_key_exists('epoch_height', $data)) throw new \InvalidArgumentException('Missing required field: epoch_height');
         $extra = array_diff_key($data, array (
+  'chunk_endorsements_per_shard' => true,
   'current_fishermen' => true,
   'current_proposals' => true,
   'current_validators' => true,
@@ -233,6 +252,17 @@ final readonly class RpcValidatorResponse implements \Near\JsonRpc\Models\ModelJ
   ),
   'type' => 'array',
 ), 'prev_epoch_kickout'),
+            chunkEndorsementsPerShard: array_key_exists('chunk_endorsements_per_shard', $data) ? \Near\JsonRpc\Models\ModelHydrator::hydrate($data['chunk_endorsements_per_shard'], array (
+  'default' => 
+  array (
+  ),
+  'items' => 
+  array (
+    'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\ShardChunkEndorsementsView',
+    'nullable' => false,
+  ),
+  'type' => 'array',
+), 'chunk_endorsements_per_shard') : null,
             validatorRewardPaidPrevEpoch: array_key_exists('validator_reward_paid_prev_epoch', $data) ? \Near\JsonRpc\Models\ModelHydrator::hydrate($data['validator_reward_paid_prev_epoch'], array (
   'additionalProperties' => 
   array (
@@ -264,6 +294,7 @@ final readonly class RpcValidatorResponse implements \Near\JsonRpc\Models\ModelJ
         $data['next_fishermen'] = $this->nextFishermen;
         $data['next_validators'] = $this->nextValidators;
         $data['prev_epoch_kickout'] = $this->prevEpochKickout;
+        if ($this->chunkEndorsementsPerShard !== null) $data['chunk_endorsements_per_shard'] = $this->chunkEndorsementsPerShard;
         if ($this->validatorRewardPaidPrevEpoch !== null) $data['validator_reward_paid_prev_epoch'] = $this->validatorRewardPaidPrevEpoch;
         return (object) $data;
     }
@@ -274,6 +305,18 @@ final readonly class RpcValidatorResponse implements \Near\JsonRpc\Models\ModelJ
         \Near\JsonRpc\Models\JsonEncoder::assertNativeEncodingSafe(\Near\JsonRpc\Models\ModelHydrator::normalizeForJson($data, array (
   'properties' => 
   array (
+    'chunk_endorsements_per_shard' => 
+    array (
+      'default' => 
+      array (
+      ),
+      'items' => 
+      array (
+        'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\ShardChunkEndorsementsView',
+        'nullable' => false,
+      ),
+      'type' => 'array',
+    ),
     'current_fishermen' => 
     array (
       'items' => 
@@ -374,6 +417,18 @@ final readonly class RpcValidatorResponse implements \Near\JsonRpc\Models\ModelJ
         return \Near\JsonRpc\Models\ModelHydrator::normalizeForJson($this->jsonSerializeValue(), array (
   'properties' => 
   array (
+    'chunk_endorsements_per_shard' => 
+    array (
+      'default' => 
+      array (
+      ),
+      'items' => 
+      array (
+        'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\ShardChunkEndorsementsView',
+        'nullable' => false,
+      ),
+      'type' => 'array',
+    ),
     'current_fishermen' => 
     array (
       'items' => 
