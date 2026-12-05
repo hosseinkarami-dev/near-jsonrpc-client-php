@@ -397,7 +397,9 @@ final readonly class RpcClientConfigResponse implements \Near\JsonRpc\Models\Mod
          */
         public array|null $stateRequestThrottlePeriod = null,
         /**
-         * Maximum number of state requests served per throttle period
+         * Maximum number of state requests admitted per throttle period, per state request server
+         * thread. All the threads share one window, which admits this value times
+         * `state_request_server_threads` requests.
          *
          * @var int|string|null
          */
