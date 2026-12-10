@@ -29,6 +29,16 @@ final readonly class StateSyncConfig implements \Near\JsonRpc\Models\ModelJsonSe
          */
         public int|null $partsCompressionLvl = null,
         /**
+         * A syncing node restarts from epoch sync when a verified height is more than
+         * `epoch_length + stale_sync_hash_threshold` blocks above its sync hash.
+         * During state sync the node can verify blocks only up to the end of the
+         * epoch after its sync hash's epoch, so networks with short epochs must set
+         * a lower value. Mainnet and testnet do not need to change it.
+         *
+         * @var int|string|null
+         */
+        public int|string|null $staleSyncHashThreshold = null,
+        /**
          * @var \Near\JsonRpc\Generated\Models\SyncConfig|null
          */
         public \Near\JsonRpc\Generated\Models\SyncConfig|null $sync = null,
@@ -64,6 +74,12 @@ final readonly class StateSyncConfig implements \Near\JsonRpc\Models\ModelJsonSe
   'format' => 'int32',
   'type' => 'integer',
 ), 'parts_compression_lvl');
+        if ($this->staleSyncHashThreshold !== null) \Near\JsonRpc\Models\TypeGuard::assert($this->staleSyncHashThreshold, array (
+  'default' => 100,
+  'format' => 'uint64',
+  'minimum' => 0,
+  'type' => 'integer',
+), 'stale_sync_hash_threshold');
         if ($this->sync !== null) \Near\JsonRpc\Models\TypeGuard::assert($this->sync, array (
   'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\SyncConfig',
   'nullable' => false,
@@ -85,6 +101,7 @@ final readonly class StateSyncConfig implements \Near\JsonRpc\Models\ModelJsonSe
   'concurrency' => true,
   'dump' => true,
   'parts_compression_lvl' => true,
+  'stale_sync_hash_threshold' => true,
   'sync' => true,
 ));
         return new self(
@@ -116,6 +133,12 @@ final readonly class StateSyncConfig implements \Near\JsonRpc\Models\ModelJsonSe
   'format' => 'int32',
   'type' => 'integer',
 ), 'parts_compression_lvl') : null,
+            staleSyncHashThreshold: array_key_exists('stale_sync_hash_threshold', $data) ? \Near\JsonRpc\Models\ModelHydrator::hydrate($data['stale_sync_hash_threshold'], array (
+  'default' => 100,
+  'format' => 'uint64',
+  'minimum' => 0,
+  'type' => 'integer',
+), 'stale_sync_hash_threshold') : null,
             sync: array_key_exists('sync', $data) ? \Near\JsonRpc\Models\ModelHydrator::hydrate($data['sync'], array (
   'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\SyncConfig',
   'nullable' => false,
@@ -135,6 +158,7 @@ final readonly class StateSyncConfig implements \Near\JsonRpc\Models\ModelJsonSe
         if ($this->concurrency !== null) $data['concurrency'] = $this->concurrency;
         if ($this->dump->present) $data['dump'] = $this->dump->value;
         if ($this->partsCompressionLvl !== null) $data['parts_compression_lvl'] = $this->partsCompressionLvl;
+        if ($this->staleSyncHashThreshold !== null) $data['stale_sync_hash_threshold'] = $this->staleSyncHashThreshold;
         if ($this->sync !== null) $data['sync'] = $this->sync;
         return (object) $data;
     }
@@ -174,6 +198,13 @@ final readonly class StateSyncConfig implements \Near\JsonRpc\Models\ModelJsonSe
     array (
       'default' => 1,
       'format' => 'int32',
+      'type' => 'integer',
+    ),
+    'stale_sync_hash_threshold' => 
+    array (
+      'default' => 100,
+      'format' => 'uint64',
+      'minimum' => 0,
       'type' => 'integer',
     ),
     'sync' => 
@@ -224,6 +255,13 @@ final readonly class StateSyncConfig implements \Near\JsonRpc\Models\ModelJsonSe
     array (
       'default' => 1,
       'format' => 'int32',
+      'type' => 'integer',
+    ),
+    'stale_sync_hash_threshold' => 
+    array (
+      'default' => 100,
+      'format' => 'uint64',
+      'minimum' => 0,
       'type' => 'integer',
     ),
     'sync' => 
