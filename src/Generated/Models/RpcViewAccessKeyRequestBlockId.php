@@ -18,9 +18,9 @@ final readonly class RpcViewAccessKeyRequestBlockId implements \Near\JsonRpc\Mod
          */
         public \Near\JsonRpc\Generated\Models\AccountId $accountId,
         /**
-         * @var \Near\JsonRpc\Generated\Models\PublicKey
+         * @var \Near\JsonRpc\Generated\Models\PublicKeyOrHandle
          */
-        public \Near\JsonRpc\Generated\Models\PublicKey $publicKey
+        public \Near\JsonRpc\Generated\Models\PublicKeyOrHandle $publicKey
     ) {
         \Near\JsonRpc\Models\TypeGuard::assert($this->blockId, array (
   'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\BlockId',
@@ -31,7 +31,7 @@ final readonly class RpcViewAccessKeyRequestBlockId implements \Near\JsonRpc\Mod
   'nullable' => false,
 ), 'account_id');
         \Near\JsonRpc\Models\TypeGuard::assert($this->publicKey, array (
-  'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\PublicKey',
+  'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\PublicKeyOrHandle',
   'nullable' => false,
 ), 'public_key');
     }
@@ -66,7 +66,7 @@ final readonly class RpcViewAccessKeyRequestBlockId implements \Near\JsonRpc\Mod
   'nullable' => false,
 ), 'account_id'),
             publicKey: \Near\JsonRpc\Models\ModelHydrator::hydrate($data['public_key'], array (
-  'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\PublicKey',
+  'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\PublicKeyOrHandle',
   'nullable' => false,
 ), 'public_key')
         );
@@ -105,7 +105,7 @@ final readonly class RpcViewAccessKeyRequestBlockId implements \Near\JsonRpc\Mod
     ),
     'public_key' => 
     array (
-      'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\PublicKey',
+      'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\PublicKeyOrHandle',
       'nullable' => false,
     ),
   ),
@@ -144,7 +144,7 @@ final readonly class RpcViewAccessKeyRequestBlockId implements \Near\JsonRpc\Mod
     ),
     'public_key' => 
     array (
-      'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\PublicKey',
+      'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\PublicKeyOrHandle',
       'nullable' => false,
     ),
   ),

@@ -21,9 +21,9 @@ final readonly class RpcViewAccessKeyErrorUnknownAccessKeyInfo implements \Near\
          */
         public int|string $blockHeight,
         /**
-         * @var \Near\JsonRpc\Generated\Models\PublicKey
+         * @var \Near\JsonRpc\Generated\Models\PublicKeyOrHandle
          */
-        public \Near\JsonRpc\Generated\Models\PublicKey $publicKey,
+        public \Near\JsonRpc\Generated\Models\PublicKeyOrHandle $publicKey,
         /** @var array<string, mixed> */
         array $_extra = [],
     ) {
@@ -38,7 +38,7 @@ final readonly class RpcViewAccessKeyErrorUnknownAccessKeyInfo implements \Near\
   'type' => 'integer',
 ), 'block_height');
         \Near\JsonRpc\Models\TypeGuard::assert($this->publicKey, array (
-  'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\PublicKey',
+  'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\PublicKeyOrHandle',
   'nullable' => false,
 ), 'public_key');
     }
@@ -73,7 +73,7 @@ final readonly class RpcViewAccessKeyErrorUnknownAccessKeyInfo implements \Near\
   'type' => 'integer',
 ), 'block_height'),
             publicKey: \Near\JsonRpc\Models\ModelHydrator::hydrate($data['public_key'], array (
-  'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\PublicKey',
+  'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\PublicKeyOrHandle',
   'nullable' => false,
 ), 'public_key'),
             _extra: $extra
@@ -113,7 +113,7 @@ final readonly class RpcViewAccessKeyErrorUnknownAccessKeyInfo implements \Near\
     ),
     'public_key' => 
     array (
-      'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\PublicKey',
+      'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\PublicKeyOrHandle',
       'nullable' => false,
     ),
   ),
@@ -146,7 +146,7 @@ final readonly class RpcViewAccessKeyErrorUnknownAccessKeyInfo implements \Near\
     ),
     'public_key' => 
     array (
-      'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\PublicKey',
+      'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\PublicKeyOrHandle',
       'nullable' => false,
     ),
   ),
