@@ -21,9 +21,9 @@ final readonly class RpcQueryRequestViewAccessKeyBySyncCheckpoint implements \Ne
          */
         public \Near\JsonRpc\Generated\Models\AccountId $accountId,
         /**
-         * @var \Near\JsonRpc\Generated\Models\PublicKey
+         * @var \Near\JsonRpc\Generated\Models\PublicKeyOrHandle
          */
-        public \Near\JsonRpc\Generated\Models\PublicKey $publicKey,
+        public \Near\JsonRpc\Generated\Models\PublicKeyOrHandle $publicKey,
         /**
          * @var 'view_access_key'
          */
@@ -41,7 +41,7 @@ final readonly class RpcQueryRequestViewAccessKeyBySyncCheckpoint implements \Ne
   'nullable' => false,
 ), 'account_id');
         \Near\JsonRpc\Models\TypeGuard::assert($this->publicKey, array (
-  'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\PublicKey',
+  'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\PublicKeyOrHandle',
   'nullable' => false,
 ), 'public_key');
         \Near\JsonRpc\Models\TypeGuard::assert($this->requestType, array (
@@ -84,7 +84,7 @@ final readonly class RpcQueryRequestViewAccessKeyBySyncCheckpoint implements \Ne
   'nullable' => false,
 ), 'account_id'),
             publicKey: \Near\JsonRpc\Models\ModelHydrator::hydrate($data['public_key'], array (
-  'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\PublicKey',
+  'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\PublicKeyOrHandle',
   'nullable' => false,
 ), 'public_key'),
             requestType: \Near\JsonRpc\Models\ModelHydrator::hydrate($data['request_type'], array (
@@ -132,7 +132,7 @@ final readonly class RpcQueryRequestViewAccessKeyBySyncCheckpoint implements \Ne
     ),
     'public_key' => 
     array (
-      'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\PublicKey',
+      'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\PublicKeyOrHandle',
       'nullable' => false,
     ),
     'request_type' => 
@@ -179,7 +179,7 @@ final readonly class RpcQueryRequestViewAccessKeyBySyncCheckpoint implements \Ne
     ),
     'public_key' => 
     array (
-      'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\PublicKey',
+      'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\PublicKeyOrHandle',
       'nullable' => false,
     ),
     'request_type' => 

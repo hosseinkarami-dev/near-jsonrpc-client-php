@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace Near\JsonRpc\Generated\Models;
 
 /**
- * Account ID with its public key.
+ * Account ID with one of its keys, named by public key or by handle.
  */
 final readonly class AccountWithPublicKey implements \Near\JsonRpc\Models\ModelJsonSerializable
 {
@@ -17,9 +17,9 @@ final readonly class AccountWithPublicKey implements \Near\JsonRpc\Models\ModelJ
          */
         public \Near\JsonRpc\Generated\Models\AccountId $accountId,
         /**
-         * @var \Near\JsonRpc\Generated\Models\PublicKey
+         * @var \Near\JsonRpc\Generated\Models\PublicKeyOrHandle
          */
-        public \Near\JsonRpc\Generated\Models\PublicKey $publicKey,
+        public \Near\JsonRpc\Generated\Models\PublicKeyOrHandle $publicKey,
         /** @var array<string, mixed> */
         array $_extra = [],
     ) {
@@ -29,7 +29,7 @@ final readonly class AccountWithPublicKey implements \Near\JsonRpc\Models\ModelJ
   'nullable' => false,
 ), 'account_id');
         \Near\JsonRpc\Models\TypeGuard::assert($this->publicKey, array (
-  'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\PublicKey',
+  'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\PublicKeyOrHandle',
   'nullable' => false,
 ), 'public_key');
     }
@@ -57,7 +57,7 @@ final readonly class AccountWithPublicKey implements \Near\JsonRpc\Models\ModelJ
   'nullable' => false,
 ), 'account_id'),
             publicKey: \Near\JsonRpc\Models\ModelHydrator::hydrate($data['public_key'], array (
-  'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\PublicKey',
+  'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\PublicKeyOrHandle',
   'nullable' => false,
 ), 'public_key'),
             _extra: $extra
@@ -90,7 +90,7 @@ final readonly class AccountWithPublicKey implements \Near\JsonRpc\Models\ModelJ
     ),
     'public_key' => 
     array (
-      'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\PublicKey',
+      'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\PublicKeyOrHandle',
       'nullable' => false,
     ),
   ),
@@ -116,7 +116,7 @@ final readonly class AccountWithPublicKey implements \Near\JsonRpc\Models\ModelJ
     ),
     'public_key' => 
     array (
-      'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\PublicKey',
+      'phpClass' => '\\Near\\JsonRpc\\Generated\\Models\\PublicKeyOrHandle',
       'nullable' => false,
     ),
   ),

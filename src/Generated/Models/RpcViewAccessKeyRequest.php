@@ -66,7 +66,7 @@ final readonly class RpcViewAccessKeyRequest implements \Near\JsonRpc\Models\Mod
     ),
     'public_key' => 
     array (
-      '$ref' => '#/components/schemas/PublicKey',
+      '$ref' => '#/components/schemas/PublicKeyOrHandle',
     ),
   ),
   'required' => 
@@ -106,7 +106,7 @@ final readonly class RpcViewAccessKeyRequest implements \Near\JsonRpc\Models\Mod
     ),
     'public_key' => 
     array (
-      '$ref' => '#/components/schemas/PublicKey',
+      '$ref' => '#/components/schemas/PublicKeyOrHandle',
     ),
   ),
   'required' => 
