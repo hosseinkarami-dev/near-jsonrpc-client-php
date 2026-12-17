@@ -60,6 +60,21 @@ final readonly class LimitConfig implements \Near\JsonRpc\Models\ModelJsonSerial
          */
         public int|string|null $maxDeployActionsPerReceipt = null,
         /**
+         * If present, stores the maximum sum of entries across all element
+         * segments in a contract. Repeated and overlapping entries are counted
+         * individually.
+         *
+         * @var \Near\JsonRpc\Models\OptionalValue<int|string|null>
+         */
+        public \Near\JsonRpc\Models\OptionalValue $maxElementSegmentEntriesPerContract = new \Near\JsonRpc\Models\OptionalValue(),
+        /**
+         * If present, stores max number of element segments in a contract,
+         * including empty segments.
+         *
+         * @var \Near\JsonRpc\Models\OptionalValue<int|string|null>
+         */
+        public \Near\JsonRpc\Models\OptionalValue $maxElementSegmentsPerContract = new \Near\JsonRpc\Models\OptionalValue(),
+        /**
          * If present, stores max number of elements in a single contract's table
          *
          * @var \Near\JsonRpc\Models\OptionalValue<int|string|null>
@@ -370,6 +385,18 @@ final readonly class LimitConfig implements \Near\JsonRpc\Models\ModelJsonSerial
   'minimum' => 0,
   'type' => 'integer',
 ), 'max_deploy_actions_per_receipt');
+        if ($this->maxElementSegmentEntriesPerContract->present) \Near\JsonRpc\Models\TypeGuard::assert($this->maxElementSegmentEntriesPerContract->value, array (
+  'format' => 'uint64',
+  'minimum' => 0,
+  'nullable' => true,
+  'type' => 'integer',
+), 'max_element_segment_entries_per_contract');
+        if ($this->maxElementSegmentsPerContract->present) \Near\JsonRpc\Models\TypeGuard::assert($this->maxElementSegmentsPerContract->value, array (
+  'format' => 'uint64',
+  'minimum' => 0,
+  'nullable' => true,
+  'type' => 'integer',
+), 'max_element_segments_per_contract');
         if ($this->maxElementsPerContractTable->present) \Near\JsonRpc\Models\TypeGuard::assert($this->maxElementsPerContractTable->value, array (
   'format' => 'uint',
   'minimum' => 0,
@@ -595,6 +622,8 @@ final readonly class LimitConfig implements \Near\JsonRpc\Models\ModelJsonSerial
   'max_blocks_per_function' => true,
   'max_contract_size' => true,
   'max_deploy_actions_per_receipt' => true,
+  'max_element_segment_entries_per_contract' => true,
+  'max_element_segments_per_contract' => true,
   'max_elements_per_contract_table' => true,
   'max_function_body_size' => true,
   'max_functions_number_per_contract' => true,
@@ -673,6 +702,18 @@ final readonly class LimitConfig implements \Near\JsonRpc\Models\ModelJsonSerial
   'minimum' => 0,
   'type' => 'integer',
 ), 'max_deploy_actions_per_receipt') : null,
+            maxElementSegmentEntriesPerContract: array_key_exists('max_element_segment_entries_per_contract', $data) ? \Near\JsonRpc\Models\OptionalValue::of(\Near\JsonRpc\Models\ModelHydrator::hydrate($data['max_element_segment_entries_per_contract'], array (
+  'format' => 'uint64',
+  'minimum' => 0,
+  'nullable' => true,
+  'type' => 'integer',
+), 'max_element_segment_entries_per_contract')) : new \Near\JsonRpc\Models\OptionalValue(),
+            maxElementSegmentsPerContract: array_key_exists('max_element_segments_per_contract', $data) ? \Near\JsonRpc\Models\OptionalValue::of(\Near\JsonRpc\Models\ModelHydrator::hydrate($data['max_element_segments_per_contract'], array (
+  'format' => 'uint64',
+  'minimum' => 0,
+  'nullable' => true,
+  'type' => 'integer',
+), 'max_element_segments_per_contract')) : new \Near\JsonRpc\Models\OptionalValue(),
             maxElementsPerContractTable: array_key_exists('max_elements_per_contract_table', $data) ? \Near\JsonRpc\Models\OptionalValue::of(\Near\JsonRpc\Models\ModelHydrator::hydrate($data['max_elements_per_contract_table'], array (
   'format' => 'uint',
   'minimum' => 0,
@@ -896,6 +937,8 @@ final readonly class LimitConfig implements \Near\JsonRpc\Models\ModelJsonSerial
         if ($this->maxBlocksPerFunction->present) $data['max_blocks_per_function'] = $this->maxBlocksPerFunction->value;
         if ($this->maxContractSize !== null) $data['max_contract_size'] = $this->maxContractSize;
         if ($this->maxDeployActionsPerReceipt !== null) $data['max_deploy_actions_per_receipt'] = $this->maxDeployActionsPerReceipt;
+        if ($this->maxElementSegmentEntriesPerContract->present) $data['max_element_segment_entries_per_contract'] = $this->maxElementSegmentEntriesPerContract->value;
+        if ($this->maxElementSegmentsPerContract->present) $data['max_element_segments_per_contract'] = $this->maxElementSegmentsPerContract->value;
         if ($this->maxElementsPerContractTable->present) $data['max_elements_per_contract_table'] = $this->maxElementsPerContractTable->value;
         if ($this->maxFunctionBodySize->present) $data['max_function_body_size'] = $this->maxFunctionBodySize->value;
         if ($this->maxFunctionsNumberPerContract->present) $data['max_functions_number_per_contract'] = $this->maxFunctionsNumberPerContract->value;
@@ -986,6 +1029,20 @@ final readonly class LimitConfig implements \Near\JsonRpc\Models\ModelJsonSerial
     array (
       'format' => 'uint64',
       'minimum' => 0,
+      'type' => 'integer',
+    ),
+    'max_element_segment_entries_per_contract' => 
+    array (
+      'format' => 'uint64',
+      'minimum' => 0,
+      'nullable' => true,
+      'type' => 'integer',
+    ),
+    'max_element_segments_per_contract' => 
+    array (
+      'format' => 'uint64',
+      'minimum' => 0,
+      'nullable' => true,
       'type' => 'integer',
     ),
     'max_elements_per_contract_table' => 
@@ -1287,6 +1344,20 @@ final readonly class LimitConfig implements \Near\JsonRpc\Models\ModelJsonSerial
     array (
       'format' => 'uint64',
       'minimum' => 0,
+      'type' => 'integer',
+    ),
+    'max_element_segment_entries_per_contract' => 
+    array (
+      'format' => 'uint64',
+      'minimum' => 0,
+      'nullable' => true,
+      'type' => 'integer',
+    ),
+    'max_element_segments_per_contract' => 
+    array (
+      'format' => 'uint64',
+      'minimum' => 0,
+      'nullable' => true,
       'type' => 'integer',
     ),
     'max_elements_per_contract_table' => 

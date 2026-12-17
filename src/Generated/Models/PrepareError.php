@@ -8,10 +8,10 @@ namespace Near\JsonRpc\Generated\Models;
  */
 final readonly class PrepareError implements \Near\JsonRpc\Models\ModelJsonSerializable
 {
-    /** @var \Near\JsonRpc\Generated\Models\PrepareErrorSerialization|\Near\JsonRpc\Generated\Models\PrepareErrorDeserialization|\Near\JsonRpc\Generated\Models\PrepareErrorInternalMemoryDeclared|\Near\JsonRpc\Generated\Models\PrepareErrorGasInstrumentation|\Near\JsonRpc\Generated\Models\PrepareErrorStackHeightInstrumentation|\Near\JsonRpc\Generated\Models\PrepareErrorInstantiate|\Near\JsonRpc\Generated\Models\PrepareErrorMemory|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyFunctions|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyLocals|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyTables|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyTableElements|\Near\JsonRpc\Generated\Models\PrepareErrorFunctionBodyTooLarge|\Near\JsonRpc\Generated\Models\PrepareErrorInstrumentedCodeTooLarge|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyBlocksPerFunction|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyBlocksPerContract|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyTypes|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyParamsPerFunction|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyParamsPerContract|\Near\JsonRpc\Generated\Models\PrepareErrorOperandStackTooLarge|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyGlobals */
-    public \Near\JsonRpc\Generated\Models\PrepareErrorSerialization|\Near\JsonRpc\Generated\Models\PrepareErrorDeserialization|\Near\JsonRpc\Generated\Models\PrepareErrorInternalMemoryDeclared|\Near\JsonRpc\Generated\Models\PrepareErrorGasInstrumentation|\Near\JsonRpc\Generated\Models\PrepareErrorStackHeightInstrumentation|\Near\JsonRpc\Generated\Models\PrepareErrorInstantiate|\Near\JsonRpc\Generated\Models\PrepareErrorMemory|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyFunctions|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyLocals|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyTables|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyTableElements|\Near\JsonRpc\Generated\Models\PrepareErrorFunctionBodyTooLarge|\Near\JsonRpc\Generated\Models\PrepareErrorInstrumentedCodeTooLarge|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyBlocksPerFunction|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyBlocksPerContract|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyTypes|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyParamsPerFunction|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyParamsPerContract|\Near\JsonRpc\Generated\Models\PrepareErrorOperandStackTooLarge|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyGlobals $root;
+    /** @var \Near\JsonRpc\Generated\Models\PrepareErrorSerialization|\Near\JsonRpc\Generated\Models\PrepareErrorDeserialization|\Near\JsonRpc\Generated\Models\PrepareErrorInternalMemoryDeclared|\Near\JsonRpc\Generated\Models\PrepareErrorGasInstrumentation|\Near\JsonRpc\Generated\Models\PrepareErrorStackHeightInstrumentation|\Near\JsonRpc\Generated\Models\PrepareErrorInstantiate|\Near\JsonRpc\Generated\Models\PrepareErrorMemory|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyFunctions|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyLocals|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyTables|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyTableElements|\Near\JsonRpc\Generated\Models\PrepareErrorFunctionBodyTooLarge|\Near\JsonRpc\Generated\Models\PrepareErrorInstrumentedCodeTooLarge|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyBlocksPerFunction|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyBlocksPerContract|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyTypes|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyParamsPerFunction|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyParamsPerContract|\Near\JsonRpc\Generated\Models\PrepareErrorOperandStackTooLarge|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyGlobals|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyElementSegmentEntries|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyElementSegments */
+    public \Near\JsonRpc\Generated\Models\PrepareErrorSerialization|\Near\JsonRpc\Generated\Models\PrepareErrorDeserialization|\Near\JsonRpc\Generated\Models\PrepareErrorInternalMemoryDeclared|\Near\JsonRpc\Generated\Models\PrepareErrorGasInstrumentation|\Near\JsonRpc\Generated\Models\PrepareErrorStackHeightInstrumentation|\Near\JsonRpc\Generated\Models\PrepareErrorInstantiate|\Near\JsonRpc\Generated\Models\PrepareErrorMemory|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyFunctions|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyLocals|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyTables|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyTableElements|\Near\JsonRpc\Generated\Models\PrepareErrorFunctionBodyTooLarge|\Near\JsonRpc\Generated\Models\PrepareErrorInstrumentedCodeTooLarge|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyBlocksPerFunction|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyBlocksPerContract|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyTypes|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyParamsPerFunction|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyParamsPerContract|\Near\JsonRpc\Generated\Models\PrepareErrorOperandStackTooLarge|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyGlobals|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyElementSegmentEntries|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyElementSegments $root;
 
-    public function __construct(\Near\JsonRpc\Generated\Models\PrepareErrorSerialization|\Near\JsonRpc\Generated\Models\PrepareErrorDeserialization|\Near\JsonRpc\Generated\Models\PrepareErrorInternalMemoryDeclared|\Near\JsonRpc\Generated\Models\PrepareErrorGasInstrumentation|\Near\JsonRpc\Generated\Models\PrepareErrorStackHeightInstrumentation|\Near\JsonRpc\Generated\Models\PrepareErrorInstantiate|\Near\JsonRpc\Generated\Models\PrepareErrorMemory|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyFunctions|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyLocals|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyTables|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyTableElements|\Near\JsonRpc\Generated\Models\PrepareErrorFunctionBodyTooLarge|\Near\JsonRpc\Generated\Models\PrepareErrorInstrumentedCodeTooLarge|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyBlocksPerFunction|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyBlocksPerContract|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyTypes|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyParamsPerFunction|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyParamsPerContract|\Near\JsonRpc\Generated\Models\PrepareErrorOperandStackTooLarge|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyGlobals $root) { $this->root = $root; }
+    public function __construct(\Near\JsonRpc\Generated\Models\PrepareErrorSerialization|\Near\JsonRpc\Generated\Models\PrepareErrorDeserialization|\Near\JsonRpc\Generated\Models\PrepareErrorInternalMemoryDeclared|\Near\JsonRpc\Generated\Models\PrepareErrorGasInstrumentation|\Near\JsonRpc\Generated\Models\PrepareErrorStackHeightInstrumentation|\Near\JsonRpc\Generated\Models\PrepareErrorInstantiate|\Near\JsonRpc\Generated\Models\PrepareErrorMemory|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyFunctions|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyLocals|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyTables|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyTableElements|\Near\JsonRpc\Generated\Models\PrepareErrorFunctionBodyTooLarge|\Near\JsonRpc\Generated\Models\PrepareErrorInstrumentedCodeTooLarge|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyBlocksPerFunction|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyBlocksPerContract|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyTypes|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyParamsPerFunction|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyParamsPerContract|\Near\JsonRpc\Generated\Models\PrepareErrorOperandStackTooLarge|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyGlobals|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyElementSegmentEntries|\Near\JsonRpc\Generated\Models\PrepareErrorTooManyElementSegments $root) { $this->root = $root; }
 
     public static function fromValue(mixed $value): self
     {
@@ -36,6 +36,8 @@ final readonly class PrepareError implements \Near\JsonRpc\Models\ModelJsonSeria
         try { $matched[17] = \Near\JsonRpc\Generated\Models\PrepareErrorTooManyParamsPerContract::fromValue($value); } catch (\InvalidArgumentException) {}
         try { $matched[18] = \Near\JsonRpc\Generated\Models\PrepareErrorOperandStackTooLarge::fromValue($value); } catch (\InvalidArgumentException) {}
         try { $matched[19] = \Near\JsonRpc\Generated\Models\PrepareErrorTooManyGlobals::fromValue($value); } catch (\InvalidArgumentException) {}
+        try { $matched[20] = \Near\JsonRpc\Generated\Models\PrepareErrorTooManyElementSegmentEntries::fromValue($value); } catch (\InvalidArgumentException) {}
+        try { $matched[21] = \Near\JsonRpc\Generated\Models\PrepareErrorTooManyElementSegments::fromValue($value); } catch (\InvalidArgumentException) {}
         if ($matched === [] || (true && count($matched) !== 1)) throw new \InvalidArgumentException('Value does not match its oneOf schema for PrepareError.');
         return new self($matched[array_key_first($matched)]);
     }
@@ -63,6 +65,8 @@ final readonly class PrepareError implements \Near\JsonRpc\Models\ModelJsonSeria
             $this->root instanceof \Near\JsonRpc\Generated\Models\PrepareErrorTooManyParamsPerContract => 'TooManyParamsPerContract',
             $this->root instanceof \Near\JsonRpc\Generated\Models\PrepareErrorOperandStackTooLarge => 'OperandStackTooLarge',
             $this->root instanceof \Near\JsonRpc\Generated\Models\PrepareErrorTooManyGlobals => 'TooManyGlobals',
+            $this->root instanceof \Near\JsonRpc\Generated\Models\PrepareErrorTooManyElementSegmentEntries => 'TooManyElementSegmentEntries',
+            $this->root instanceof \Near\JsonRpc\Generated\Models\PrepareErrorTooManyElementSegments => 'TooManyElementSegments',
             default => throw new \LogicException('Unknown PrepareError variant.'),
         };
     }
@@ -86,6 +90,8 @@ final readonly class PrepareError implements \Near\JsonRpc\Models\ModelJsonSeria
     public static function tooManyParamsPerContract(): self { return new self(\Near\JsonRpc\Generated\Models\PrepareErrorTooManyParamsPerContract::TooManyParamsPerContract); }
     public static function operandStackTooLarge(): self { return new self(\Near\JsonRpc\Generated\Models\PrepareErrorOperandStackTooLarge::OperandStackTooLarge); }
     public static function tooManyGlobals(): self { return new self(\Near\JsonRpc\Generated\Models\PrepareErrorTooManyGlobals::TooManyGlobals); }
+    public static function tooManyElementSegmentEntries(): self { return new self(\Near\JsonRpc\Generated\Models\PrepareErrorTooManyElementSegmentEntries::TooManyElementSegmentEntries); }
+    public static function tooManyElementSegments(): self { return new self(\Near\JsonRpc\Generated\Models\PrepareErrorTooManyElementSegments::TooManyElementSegments); }
     public static function fromArray(array $data): self { return self::fromValue($data); }
     public static function fromJson(string $json): self { return self::fromValue(\Near\JsonRpc\Models\ModelHydrator::decodeJsonValue($json)); }
     public function jsonSerialize(): mixed
@@ -193,6 +199,16 @@ final readonly class PrepareError implements \Near\JsonRpc\Models\ModelJsonSeria
       'phpEnum' => '\\Near\\JsonRpc\\Generated\\Models\\PrepareErrorTooManyGlobals',
       'nullable' => false,
     ),
+    20 => 
+    array (
+      'phpEnum' => '\\Near\\JsonRpc\\Generated\\Models\\PrepareErrorTooManyElementSegmentEntries',
+      'nullable' => false,
+    ),
+    21 => 
+    array (
+      'phpEnum' => '\\Near\\JsonRpc\\Generated\\Models\\PrepareErrorTooManyElementSegments',
+      'nullable' => false,
+    ),
   ),
 ), 'root'));
         return $this->root;
@@ -298,6 +314,16 @@ final readonly class PrepareError implements \Near\JsonRpc\Models\ModelJsonSeria
     19 => 
     array (
       'phpEnum' => '\\Near\\JsonRpc\\Generated\\Models\\PrepareErrorTooManyGlobals',
+      'nullable' => false,
+    ),
+    20 => 
+    array (
+      'phpEnum' => '\\Near\\JsonRpc\\Generated\\Models\\PrepareErrorTooManyElementSegmentEntries',
+      'nullable' => false,
+    ),
+    21 => 
+    array (
+      'phpEnum' => '\\Near\\JsonRpc\\Generated\\Models\\PrepareErrorTooManyElementSegments',
       'nullable' => false,
     ),
   ),
